@@ -1,0 +1,378 @@
+Absolutely! 🍝 Here’s a **beautiful single-file HTML website** for a pasta shop menu, with everything you asked for: navigation, images, background, video, menu section, prices, buttons, header, footer, and some interactive JavaScript. Just copy this code into an `.html` file and open in your browser. Images use [Unsplash](https://images.unsplash.com) for real food photos.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pasta Bella Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d35400;
+      --secondary: #fffbe6;
+      --accent: #fff;
+      --body: #222;
+      --footer: #311D10;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--body);
+      min-height: 100vh;
+      position: relative;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.9);
+      z-index: -1;
+    }
+    nav {
+      width: 100%;
+      background: var(--primary);
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+    }
+    nav ul li a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover {
+      color: #ffe082;
+    }
+    header {
+      text-align: center;
+      margin-top: 2rem;
+      margin-bottom: 2.2rem;
+      color: var(--primary);
+    }
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      margin-bottom: .5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #865c38;
+      margin-bottom: 1.5rem;
+    }
+    header video {
+      width: 90%;
+      max-width: 460px;
+      border-radius: 12px;
+      box-shadow: 0 6px 36px rgba(211, 84, 0, 0.11);
+      margin: 0 auto;
+      display: block;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .menu {
+      background: var(--secondary);
+      border-radius: 16px;
+      padding: 2rem 2rem;
+      max-width: 950px;
+      box-shadow: 0 4px 24px rgba(87, 47, 13, 0.14);
+      margin: 2rem 0;
+    }
+    .menu-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--primary);
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 1.3rem;
+    }
+    .items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .dish-card {
+      background: var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 2px 12px #ffedd3b0;
+      width: 265px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.1rem .9rem 1.5rem .9rem;
+      transition: transform .12s;
+    }
+    .dish-card:hover {
+      transform: scale(1.03);
+    }
+    .dish-card img {
+      width: 210px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 7px;
+      margin-bottom: .8rem;
+      box-shadow: 0 4px 18px #bc6e03b8;
+    }
+    .dish-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: .5rem;
+    }
+    .dish-desc {
+      color: #6a4b2c;
+      font-size: 1rem;
+      margin-bottom: .5rem;
+      text-align: center;
+      min-height: 2.5em;
+    }
+    .dish-price {
+      font-size: 1.1rem;
+      color: #52422c;
+      font-weight: bold;
+      margin-bottom: .6rem;
+    }
+    .order-btn {
+      background: var(--primary);
+      color: var(--accent);
+      border: none;
+      border-radius: 24px;
+      padding: 0.5rem 1.4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 1px 7px rgba(211, 84, 0, 0.13);
+      transition: background 0.2s;
+    }
+    .order-btn:hover {
+      background: #a8420f;
+    }
+    .specials {
+      text-align: center;
+      margin: 3.5rem 0 2rem 0;
+    }
+    .specials span {
+      font-size: 1.45rem;
+      color: #b95c0f;
+      font-weight: bold;
+    }
+    .locations, .contact {
+      background: var(--secondary);
+      border-radius: 12px;
+      max-width: 700px;
+      padding: 1.7rem 2.5rem;
+      margin: 2rem auto 0 auto;
+      box-shadow: 0 2px 12px #ffd4b8a3;
+      font-size: 1.1rem;
+      color: #47391e;
+    }
+    .locations h3, .contact h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: .4rem;
+    }
+    footer {
+      background: var(--footer);
+      color: #fff7e6;
+      text-align: center;
+      padding: 1.3rem 0 .8rem 0;
+      width: 100vw;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: center;
+      }
+      .menu {
+        margin: 1.1rem;
+        padding: 1.2rem;
+      }
+    }
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        padding: 1rem 0.3rem;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      .dish-card, .menu {
+        width: 99vw;
+        max-width: 400px;
+        padding: .55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">🍝 Pasta Bella</div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#locations">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header with video -->
+  <header>
+    <h1>Pasta Bella</h1>
+    <p>Authentic Italian flavors – Homemade, Fresh & Delicious!</p>
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=600&q=80">
+      <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </header>
+
+  <!-- Main Menu Section -->
+  <main>
+    <section id="menu" class="menu">
+      <div class="menu-title">Our Menu</div>
+      <div class="items">
+        <div class="dish-card">
+          <img src="https://images.unsplash.com/photo-1519864600265-abb224e686a6?auto=format&fit=crop&w=400&q=80" alt="Spaghetti Carbonara"/>
+          <div class="dish-name">Spaghetti Carbonara</div>
+          <div class="dish-desc">Classic creamy egg yolk, pecorino and pancetta with black pepper.</div>
+          <div class="dish-price">$12.00</div>
+          <button class="order-btn" onclick="order('Spaghetti Carbonara')">Order</button>
+        </div>
+        <div class="dish-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Penne Arrabiata"/>
+          <div class="dish-name">Penne Arrabiata</div>
+          <div class="dish-desc">Penne pasta tossed with spicy tomato-garlic sauce and basil.</div>
+          <div class="dish-price">$11.50</div>
+          <button class="order-btn" onclick="order('Penne Arrabiata')">Order</button>
+        </div>
+        <div class="dish-card">
+          <img src="https://images.unsplash.com/photo-1517940310602-5b829ce6758b?auto=format&fit=crop&w=400&q=80" alt="Fettuccine Alfredo"/>
+          <div class="dish-name">Fettuccine Alfredo</div>
+          <div class="dish-desc">Fettuccine pasta in a rich & creamy parmesan sauce.</div>
+          <div class="dish-price">$13.25</div>
+          <button class="order-btn" onclick="order('Fettuccine Alfredo')">Order</button>
+        </div>
+        <div class="dish-card">
+          <img src="https://images.unsplash.com/photo-1447078806655-40579c2520d6?auto=format&fit=crop&w=400&q=80" alt="Ravioli Ricotta Spinach"/>
+          <div class="dish-name">Ravioli Ricotta & Spinach</div>
+          <div class="dish-desc">Homemade ravioli stuffed with ricotta cheese & spinach, served in sage butter sauce.</div>
+          <div class="dish-price">$14.00</div>
+          <button class="order-btn" onclick="order('Ravioli Ricotta & Spinach')">Order</button>
+        </div>
+        <div class="dish-card">
+          <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80" alt="Lasagna"/>
+          <div class="dish-name">Lasagna alla Bolognese</div>
+          <div class="dish-desc">Layers of pasta, ragu, bechamel & parmesan, oven-baked to golden perfection.</div>
+          <div class="dish-price">$15.75</div>
+          <button class="order-btn" onclick="order('Lasagna alla Bolognese')">Order</button>
+        </div>
+        <div class="dish-card">
+          <img src="https://images.unsplash.com/photo-1429554429301-01bcd64c6eab?auto=format&fit=crop&w=400&q=80" alt="Gnocchi Pesto"/>
+          <div class="dish-name">Gnocchi al Pesto</div>
+          <div class="dish-desc">Homemade gnocchi with fresh basil pesto, pine nuts, and parmesan.</div>
+          <div class="dish-price">$13.50</div>
+          <button class="order-btn" onclick="order('Gnocchi al Pesto')">Order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specials Section -->
+    <section id="specials" class="specials">
+      <span>✨ Today's Special: Truffle Tagliatelle – $18.00 ✨</span>
+    </section>
+
+    <!-- Locations -->
+    <section id="locations" class="locations">
+      <h3>Our Location</h3>
+      <p><strong>Pasta Bella Ristorante</strong><br/>
+        123 Pasta Lane, Foodville, IT 45678<br/>
+        Open: Mon–Sat, 11:30 am – 10:00 pm</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <h3>Contact & Reservations</h3>
+      <p>
+        Call us: <a href="tel:+1234567890" style="text-decoration:none;color:var(--primary);font-weight:bold;">+1 (234) 567-890</a><br/>
+        Email: <a href="mailto:info@pastabella.com" style="text-decoration:none;color:var(--primary);font-weight:bold;">info@pastabella.com</a>
+      </p>
+      <form id="contact-form" style="margin-top:1rem;">
+        <label for="name">Name</label><br/>
+        <input type="text" id="name" name="name" required style="width:98%;padding:7px;margin-bottom:8px;border-radius:5px;border:1px solid #e5b583;"/><br/>
+        <label for="msg">Message</label><br/>
+        <textarea id="msg" name="msg" required style="width:98%;padding:7px;border-radius:5px;border:1px solid #e5b583;min-height:52px;"></textarea><br/>
+        <button type="submit" class="order-btn" style="margin-top:.7rem;">Send</button>
+        <span id="contact-status" style="display:none;color:green;margin-left:1rem;">Message sent!</span>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2024 Pasta Bella | Buon Appetito! 🍝
+  </footer>
+  <script>
+    // Basic order simulation
+    function order(dish) {
+      alert('Order placed for: ' + dish + '!\nThank you for choosing Pasta Bella 🍝');
+    }
+
+    // Handle contact form
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('contact-status').style.display = 'inline';
+      setTimeout(() => {
+        document.getElementById('contact-status').style.display = 'none';
+        document.getElementById('contact-form').reset();
+      }, 2000);
+    });
+
+    // Smooth scroll for navbar
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const target = document.getElementById(this.getAttribute('href').replace('#', ''));
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior: 'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+      letter-spacing: 1px;
+      .items {
